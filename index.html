@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nabua, Camarines Sur - Discover Paradise</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+        rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <!-- Hamburger Menu Button (Mobile Only) -->
+            <button class="hamburger" aria-label="Toggle menu">
+                <i class="fas fa-bars hamburger-icon"></i>
+                <i class="fas fa-times close-icon"></i>
+            </button>
+
+            <!-- Mobile Logo Text (Mobile Only) -->
+            <div class="mobile-logo">NABUA</div>
+
+            <!-- Navigation Links -->
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#destinations">Destinations</a></li>
+                <li><a href="#geography">Geography</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#visit">Visit</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-bg-container">
+            <div class="hero-bg active" style="background-image: url('images/hero.jpg');"></div>
+            <div class="hero-bg" style="background-image: url('images/thumb3.jpg');"></div>
+            <div class="hero-bg" style="background-image: url('images/destination-bg.jpg');"></div>
+            <div class="hero-bg" style="background-image: url('images/thumb4.jpg');"></div>
+        </div>
+
+        <div class="hero-overlay"></div>
+
+        <div class="hero-content">
+            <span class="hero-subheading">MAYNA KITA, SADI</span>
+            <h1 class="hero-title">NABUA</h1>
+            <p>A Town of Tradition and Warm Smiles</p>
+            <a href="#destinations" class="cta-button">Explore Now →</a>
+        </div>
+
+        <div class="hero-thumbs-wrapper">
+            <div class="hero-thumbs">
+                <div class="thumb-item active" data-index="0">
+                    <img src="images/hero.jpg" alt="Location 1">
+                </div>
+                <div class="thumb-item" data-index="1">
+                    <img src="images/thumb3.jpg" alt="Location 2">
+                </div>
+                <div class="thumb-item" data-index="2">
+                    <img src="images/destination-bg.jpg" alt="Location 3">
+                </div>
+                <div class="thumb-item" data-index="3">
+                    <img src="images/thumb4.jpg" alt="Location 4">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about scroll-reveal">
+        <div class="container">
+            <div class="about-text-content">
+                <span class="about-us-tag">TUNGKOL KANAMO</span>
+                <h2 class="section-title">Discover Nabua</h2>
+                <p class="section-subtitle">A hidden gem in the heart of Bicol</p>
+
+                <div class="about-description">
+                    <h3 class="about-description-title">Rich History, Vibrant Culture</h3>
+                    <p>Nabua is a first-class municipality in the province of Camarines Sur, Philippines. Known for its
+                        warm hospitality and rich cultural heritage, Nabua offers visitors an authentic glimpse into
+                        Bicolano life.</p>
+                    <p>From its historic churches to its natural wonders, Nabua seamlessly blends tradition with
+                        modernity. The town is home to friendly locals, delicious cuisine, and breathtaking landscapes
+                        that will captivate your heart.</p>
+                </div>
+                <a href="#" class="learn-more-link">Learn More →</a>
+            </div>
+
+            <div class="about-slider-container">
+                <div class="slider-images-wrapper">
+                    <div class="slider-item active" data-index="0">
+                        <img src="images/thumb4.jpg" alt="Local family with traditional food">
+                    </div>
+                    <div class="slider-item" data-index="1">
+                        <img src="images/thumb2.jpg" alt="Museum exhibit or local hair salon">
+                    </div>
+                    <div class="slider-item" data-index="2">
+                        <img src="images/thumb3.jpg" alt="A person kayaking or paddling">
+                    </div>
+                </div>
+
+                <div class="slider-nav">
+                    <button class="nav-prev">←</button>
+                    <button class="nav-next">→</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Destinations Section -->
+    <section id="destinations" class="destinations scroll-reveal" style="
+    background-image: 
+        linear-gradient(to bottom, 
+            /* Darker at the Top for better title contrast */
+            rgba(0, 0, 0, 1.0) 0%,      /* Top: Very Dark */
+            rgba(2, 26, 53, 0.7) 30%,   /* Mid-Top */
+            rgba(0, 18, 38, 0.7) 60%,   /* Mid-Bottom */
+            rgb(0, 18, 38, 1.0) 100%   /* Bottom: Dark */
+        ), url('images/destination-bg.jpg');
+    background-size: cover;
+    background-position: center;">
+        <span class="about-us-tag">MAYNA KITA?</span>
+        <h2 class="section-title">Must-Visit Places</h2>
+        <p class="destination-subtitle">Explore the best destinations Nabua has to offer</p>
+        <div class="destinations-grid">
+            <div class="destination-card">
+                <div class="destination-image">
+                    <img src="images/hero.jpg" alt="Holy Cross Parish, Nabua" class="destination-img">
+                </div>
+                <div class="destination-info">
+                    <span class="destination-tag">Historical</span>
+                    <span class="destination-tag">Cultural</span>
+                    <h3>Holy Cross Parish</h3>
+                    <p>A historic church that stands as a testament to Nabua's deep-rooted faith and Spanish colonial
+                        heritage. Marvel at its stunning architecture and serene atmosphere.</p>
+                </div>
+            </div>
+
+            <div class="destination-card">
+                <div class="destination-image">
+                    <img src="images/festival.png" alt="Bowa-Bowaan" class="destination-img">
+                </div>
+                <div class="destination-info">
+                    <span class="destination-tag">Cultural</span>
+                    <span class="destination-tag">Events</span>
+                    <h3>Bowa-Bowaan</h3>
+                    <p>A tranquil river perfect for relaxation and fishing. Enjoy the scenic views and connect with
+                        nature along its peaceful banks.</p>
+                </div>
+            </div>
+
+            <div class="destination-card">
+                <div class="destination-image">
+                    <img src="images/thumb2.jpg" alt="Nabua Municipal Hall" class="destination-img">
+                </div>
+                <div class="destination-info">
+                    <span class="destination-tag">Landmark</span>
+                    <span class="destination-tag">Modern</span>
+                    <h3>Municipal Hall</h3>
+                    <p>An iconic landmark showcasing modern Filipino architecture. The town's administrative center and
+                        a symbol of Nabua's progress.</p>
+                </div>
+            </div>
+
+            <div class="destination-card">
+                <div class="destination-image">
+                    <img src="images/thumb3.jpg" alt="Nabua Town Plaza" class="destination-img">
+                </div>
+                <div class="destination-info">
+                    <span class="destination-tag">Community</span>
+                    <span class="destination-tag">Events</span>
+                    <h3>Veterans Park</h3>
+                    <p>The vibrant heart of Nabua where locals gather. Experience community events, festivals, and the
+                        lively atmosphere of town life.</p>
+                </div>
+            </div>
+
+            <div class="destination-card">
+                <div class="destination-image">
+                    <img src="images/destination-bg.jpg" alt="Nabua Rice Fields" class="destination-img">
+                </div>
+                <div class="destination-info">
+                    <span class="destination-tag">Agriculture</span>
+                    <span class="destination-tag">Scenic</span>
+                    <h3>Rice Fields</h3>
+                    <p>Experience the pastoral beauty of Nabua's expansive rice fields. Witness the golden harvests and
+                        the agricultural heart of the municipality.</p>
+                </div>
+            </div>
+
+            <div class="destination-card">
+                <div class="destination-image">
+                    <img src="images/market.jpg" alt="Nabua Local Markets" class="destination-img">
+                </div>
+                <div class="destination-info">
+                    <span class="destination-tag">Shopping</span>
+                    <span class="destination-tag">Local</span>
+                    <h3>Local Markets</h3>
+                    <p>Immerse yourself in local culture at Nabua's bustling markets. Find fresh produce, traditional
+                        crafts, and authentic Bicolano products.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map Section -->
+    <section id="geography" class="map-section scroll-reveal" style="
+    background-image: 
+        linear-gradient(to bottom, 
+            /* Darker at the Top for better title contrast */
+            rgba(0, 18, 38, 1.0) 0%,      /* Top: Very Dark */
+            rgba(2, 26, 53, 0.9) 30%,   /* Mid-Top */
+            rgba(0, 18, 38, 0.9) 60%,   /* Mid-Bottom */
+            rgb(0, 18, 38, 1.0) 100%   /* Bottom: Dark */
+        ), url('images/map-bg.png');
+    background-size: cover;
+    background-position: center;">
+        <div class="map-content">
+            <div class="map-left">
+                <h1 class="map-title-top">NABUA</h1>
+                <h2 class="map-subtitle">Camarines Sur</h2>
+                <div class="location-info">
+                    <img src="images/philippines.png" alt="Philippine Flag" class="flag-icon">
+                    <p class="location-text">
+                        PHILPPINES - BICOL
+                    </p>
+                </div>
+
+                <p class="location-prompt">type your location to show the way</p>
+
+                <form class="location-input-container" action="https://www.google.com/maps/dir/" method="GET"
+                    target="_blank">
+
+                    <input type="hidden" name="destination" value="Nabua, Camarines Sur, Philippines">
+
+                    <input type="text" name="origin" placeholder="Your starting point" class="location-input" required>
+
+                    <button type="submit" class="delta-button">
+                        <span class="delta-icon">△</span>
+                    </button>
+                </form>
+                <a href="https://en.wikipedia.org/wiki/Nabua#Geography" class="learn-more-link">Learn More →</a>
+            </div>
+
+            <div class="map-center">
+                <img src="images/map.png" alt="Map of Fars, Iran" class="iran-map-image">
+            </div>
+
+            <div class="map-right">
+                <div class="map-info-block">
+                    <div class="info-text">
+                        <p class="credit-line">ADMINISTRATIVE DIVISIONS</p>
+                        <p class="credit-source">42 BARANGAYS</p>
+                    </div>
+                </div>
+
+                <div class="map-info-block">
+                    <div class="info-text">
+                        <p class="credit-line">TOTAL LAND AREA</p>
+                        <p class="credit-source">8,854.4193 HECTARES</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Festival Section -->
+    <section id="festival" class="festival-section scroll-reveal" style="
+    /* Background Image and CSS Overlay */
+    background-image: 
+        linear-gradient(to bottom, 
+            /* Top: Dark gradient (fade from black at top) */
+            rgba(0, 18, 38, 1.0) 00%, 
+            /* Middle: Transparent (image is visible) */
+            rgba(0, 18, 38, 0.4) 40%, 
+            rgba(0, 18, 38, 0.6) 60%, 
+            /* Bottom: Dark gradient (fade to black at bottom) */
+            rgb(2, 8, 12) 100% 
+        ), url('images/festival.png');">
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="image-gallery-section scroll-reveal">
+        <span class="about-us-tag">HILINGON MO</span>
+        <h2 class="section-title">Travelers Photo Gallery</h2>
+        <p class="section-subtitle-gallery">A visual journey through Nabua's beauty</p>
+
+        <div class="gallery-grid">
+
+            <div class="gallery-item"><img src="images/gallery/g1.webp" alt="Festival" /></div>
+            <div class="gallery-item"><img src="images/gallery/g2.webp" alt="Hero Image" /></div>
+            <div class="gallery-item"><img src="images/gallery/g8.jpg" alt="Market" /></div>
+            <div class="gallery-item"><img src="images/gallery/g9.jpg" alt="Thumbnail 1" /></div>
+
+            <div class="gallery-item"><img src="images/gallery/g3.webp" alt="Barangay" /></div>
+            <div class="gallery-item"><img src="images/gallery/g5.webp" alt="Bowa" /></div>
+            <div class="gallery-item"><img src="images/gallery/g4.webp" alt="Destination Background" /></div>
+            <div class="gallery-item"><img src="images/gallery/g6.webp" alt="Thumbnail 2" /></div>
+
+            <div class="gallery-item"><img src="images/gallery/g7.jpg" alt="Thumbnail 3" /></div>
+            <div class="gallery-item"><img src="images/gallery/g12.jpg" alt="Thumbnail 4" /></div>
+            <div class="gallery-item"><img src="images/gallery/g10.jfif" alt="Festival Clone" /></div>
+            <div class="gallery-item"><img src="images/gallery/g11.jpg" alt="Hero Image Clone" /></div>
+
+            <div class="gallery-item hidden"><img src="images/market.jpg" alt="Market Clone" /></div>
+            <div class="gallery-item hidden"><img src="images/thumb1.png" alt="Thumbnail 1 Clone" /></div>
+            <div class="gallery-item hidden"><img src="images/destination-bg.jpg" alt="Barangay Clone" /></div>
+            <div class="gallery-item hidden"><img src="images/gallery/g13.jfif" alt="Bowa Clone" /></div>
+        </div>
+
+        <a id="load-more-btn" class="learn-more-link">
+            <i class="fa-solid fa-circle-chevron-down"></i>
+        </a>
+    </section>
+
+    <!-- CTA Section -->
+    <section id="visit" class="cta-section">
+        <div class="cta-content-wrapper">
+
+            <div class="cta-info-side" style="background-image: url('images/festival.png');">
+                <h2>Ready to Discover Nabua?</h2>
+                <p>Start planning your unforgettable journey to the heart of Camarines Sur</p>
+                <div class="cta-buttons">
+                    <a href="#" class="btn-primary">Plan Your Trip</a>
+                    <a href="#" class="btn-secondary">Contact Us</a>
+                </div>
+            </div>
+
+            <div class="cta-map-side">
+                <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d124200.49693427916!2d123.25185765140162!3d13.395878095534416!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x33a19998a5e66513%3A0x87ce909589ce19e4!2sNabua%2C%20Camarines%20Sur!5e0!3m2!1sen!2sph!4v1765925584161!5m2!1sen!2sph"
+                    width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>About Nabua</h3>
+                <p>A first-class municipality in Camarines Sur, Philippines, known for its rich culture, warm
+                    hospitality, and natural beauty.</p>
+                <div class="social-links">
+                    <a href="#">📘</a>
+                    <a href="#">📷</a>
+                    <a href="#">🐦</a>
+                    <a href="#">📧</a>
+                </div>
+            </div>
+
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <a href="#about">About</a>
+                <a href="#destinations">Destinations</a>
+                <a href="#geography">Geography</a>
+                <a href="#experiences">Experiences</a>
+                <a href="#gallery">Gallery</a>
+            </div>
+
+            <div class="footer-section">
+                <h3>Visit Us</h3>
+                <p>📍 Nabua, Camarines Sur</p>
+                <p>📞 Contact: (054) XXX-XXXX</p>
+                <p>✉️ info@nabua.gov.ph</p>
+            </div>
+
+            <div class="footer-section">
+                <h3>Tourist Information</h3>
+                <a href="#">Getting Here</a>
+                <a href="#">Where to Stay</a>
+                <a href="#">Where to Eat</a>
+                <a href="#">Travel Tips</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Nabua Tourism. Showcasing the beauty of Nabua, Camarines Sur. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const thumbs = document.querySelectorAll('.thumb-item');
+            const backgrounds = document.querySelectorAll('.hero-bg');
+
+            thumbs.forEach((thumb) => {
+                thumb.addEventListener('mouseenter', function () {
+                    // 1. Get the index of the hovered thumbnail
+                    const index = this.getAttribute('data-index');
+
+                    // 2. Remove 'active' class from all thumbnails and backgrounds
+                    thumbs.forEach(t => t.classList.remove('active'));
+                    backgrounds.forEach(bg => bg.classList.remove('active'));
+
+                    // 3. Add 'active' class to the current thumbnail and corresponding background
+                    this.classList.add('active');
+                    if (backgrounds[index]) {
+                        backgrounds[index].classList.add('active');
+                    }
+                });
+            });
+        });
+    </script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const nav = document.querySelector('nav');
+
+            function handleScroll() {
+                if (window.scrollY > 50) {
+                    // When scrolled down
+                    nav.classList.add('scrolled');
+                } else {
+                    // When scrolled back to the top
+                    nav.classList.remove('scrolled');
+                }
+            }
+
+            // Run on load and on scroll
+            handleScroll();
+            window.addEventListener('scroll', handleScroll);
+        });
+    </script>
+
+    <script>
+        // 1. Get all necessary elements
+        const sliderItems = document.querySelectorAll('.slider-item');
+        const navPrev = document.querySelector('.nav-prev');
+        const navNext = document.querySelector('.nav-next');
+        const totalItems = sliderItems.length;
+        let currentSlide = 0; // Start at the first slide (index 0)
+
+        // Function to update the visible slide
+        function showSlide(index) {
+            // Ensure the index wraps around (looping slider)
+            if (index >= totalItems) {
+                currentSlide = 0;
+            } else if (index < 0) {
+                currentSlide = totalItems - 1;
+            } else {
+                currentSlide = index;
+            }
+
+            // Hide all slides
+            sliderItems.forEach(item => {
+                item.classList.remove('active');
+            });
+
+            // Show the current slide
+            sliderItems[currentSlide].classList.add('active');
+        }
+
+        // 2. Button Click Handlers
+        navNext.addEventListener('click', () => {
+            showSlide(currentSlide + 1);
+            // Reset the auto-play timer on manual interaction
+            resetInterval();
+        });
+
+        navPrev.addEventListener('click', () => {
+            showSlide(currentSlide - 1);
+            // Reset the auto-play timer on manual interaction
+            resetInterval();
+        });
+
+        // 3. Auto-play Logic
+        const slideIntervalTime = 5000; // 5 seconds
+        let intervalId = setInterval(() => {
+            showSlide(currentSlide + 1);
+        }, slideIntervalTime);
+
+        // Function to reset the auto-play timer
+        function resetInterval() {
+            clearInterval(intervalId);
+            intervalId = setInterval(() => {
+                showSlide(currentSlide + 1);
+            }, slideIntervalTime);
+        }
+
+        // Initialize the slider (make sure the first item is active on load)
+        document.addEventListener('DOMContentLoaded', () => {
+            showSlide(0);
+        });
+
+    </script>
+
+    <!-- Gallery Carousel -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const loadMoreBtn = document.getElementById('load-more-btn');
+
+            // Select all items that are initially marked as hidden
+            const hiddenItems = Array.from(document.querySelectorAll('.gallery-item.hidden'));
+
+            // We know the layout is 4 columns
+            const itemsPerRow = 4;
+            let currentHiddenIndex = 0;
+
+            const loadNextRow = () => {
+                // Loop through the next row's worth of hidden items (4 items)
+                for (let i = 0; i < itemsPerRow; i++) {
+                    const itemIndex = currentHiddenIndex + i;
+
+                    if (itemIndex < hiddenItems.length) {
+                        const item = hiddenItems[itemIndex];
+
+                        // 1. Make the item visible (by changing its display property)
+                        item.classList.remove('hidden');
+
+                        // 2. We use a slight delay or a forced reflow to ensure the CSS transition (opacity) works
+                        // This line forces the browser to recalculate layout, making the opacity transition smoother
+                        void item.offsetWidth;
+
+                        // 3. Set the opacity to 1 (CSS handles the transition from 0 to 1)
+                        item.style.opacity = 1;
+                    }
+                }
+
+                // Update the index to point to the start of the next hidden row
+                currentHiddenIndex += itemsPerRow;
+
+                // Hide the button if all rows have been revealed
+                if (currentHiddenIndex >= hiddenItems.length) {
+                    loadMoreBtn.style.display = 'none';
+                }
+            };
+
+            // Attach the function to the button click event
+            if (loadMoreBtn) {
+                loadMoreBtn.addEventListener('click', loadNextRow);
+
+                // Hide the button initially if there are no hidden items to load
+                if (hiddenItems.length === 0) {
+                    loadMoreBtn.style.display = 'none';
+                }
+            }
+        });
+    </script>
+
+    <!--Navigation Mobile-->
+    <script>
+        // Hamburger Menu Toggle Script
+        document.addEventListener('DOMContentLoaded', function () {
+            const hamburger = document.querySelector('.hamburger');
+            const navLinks = document.querySelector('.nav-links');
+            const body = document.body;
+
+            // Toggle menu when hamburger is clicked
+            hamburger.addEventListener('click', function () {
+                this.classList.toggle('active');
+                navLinks.classList.toggle('active');
+                body.classList.toggle('menu-open');
+            });
+
+            // Close menu when a link is clicked
+            const links = document.querySelectorAll('.nav-links a');
+            links.forEach(link => {
+                link.addEventListener('click', function () {
+                    hamburger.classList.remove('active');
+                    navLinks.classList.remove('active');
+                    body.classList.remove('menu-open');
+                });
+            });
+
+            // Close menu when clicking outside (on the overlay)
+            document.addEventListener('click', function (event) {
+                const isClickInsideNav = navLinks.contains(event.target);
+                const isClickOnHamburger = hamburger.contains(event.target);
+
+                if (!isClickInsideNav && !isClickOnHamburger && navLinks.classList.contains('active')) {
+                    hamburger.classList.remove('active');
+                    navLinks.classList.remove('active');
+                    body.classList.remove('menu-open');
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,1872 @@
+:root {
+    --primary: #D84315;
+    --secondary: #FFA726;
+    --accent: #00897B;
+    --dark: #1A1A1A;
+    --light: #FAFAF8;
+    --cream: #F5F1E8;
+    --ocean: #0277BD;
+    --forest: #2E7D32;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--light);
+    color: var(--dark);
+    overflow-x: hidden;
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+}
+
+/* Smooth Scroll */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Navigation - Transparent Background */
+nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 1.5rem 0;
+    /* CRITICAL: Must be fully transparent with no visual effects */
+    background: transparent !important;
+    /* Added !important for safety */
+    backdrop-filter: none !important;
+    border-bottom: none !important;
+    z-index: 1000;
+    transition: all 0.3s ease;
+    /* Simplified transition */
+    animation: slideDown 0.8s ease;
+}
+
+.nav-container {
+    max-width: 100%;
+    margin: 0 auto;
+    display: flex;
+    /* CHANGED: Centering the list now that the logo is removed */
+    justify-content: center;
+    align-items: center;
+    padding: 0 8%;
+}
+
+/* Hamburger Menu Button - Hidden on Desktop */
+.hamburger {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 5px;
+    z-index: 1001;
+    position: relative;
+}
+
+.hamburger i {
+    font-size: 1.5rem;
+    color: white;
+    transition: all 0.3s ease;
+}
+
+/* Show hamburger icon by default, hide close icon */
+.hamburger .hamburger-icon {
+    display: block;
+}
+
+.hamburger .close-icon {
+    display: none;
+}
+
+/* When menu is active, show close icon and hide hamburger icon */
+.hamburger.active .hamburger-icon {
+    display: none;
+}
+
+.hamburger.active .close-icon {
+    display: block;
+}
+
+/* Mobile Logo - Hidden on Desktop */
+.mobile-logo {
+    display: none;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 400;
+    color: white;
+    letter-spacing: 1px;
+}
+
+/* Ensure Links are white in the transparent state (Logo rule removed) */
+.nav-links a {
+    color: white;
+}
+
+.nav-links {
+    display: flex;
+    /* Adjusted gap slightly due to added padding/background */
+    gap: 2rem;
+    list-style: none;
+    /* --- ADDED STYLES FOR BACKGROUND AND CORNER RADIUS --- */
+    background-color: rgba(255, 255, 255, 0.3);
+    /* Semi-transparent white background */
+    padding: 1rem 2rem;
+    /* Add padding around the links */
+    border-radius: 50px;
+    /* Add corner radius */
+    /* --------------------------------------------------- */
+    -webkit-backdrop-filter: blur(5px);
+    backdrop-filter: blur(5px);
+}
+
+/* CHANGE 4: Make Links White */
+.nav-links a {
+    text-decoration: none;
+    color: white;
+    /* Adjusted padding for better appearance within the new background */
+    padding: 0.5rem 0;
+    font-weight: 500;
+    font-size: 0.95rem;
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: 0px;
+    /* Adjusted from -5px to 0px to align with padded link */
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: white;
+    transition: width 0.3s ease;
+}
+
+.nav-links a:hover {
+    opacity: 0.8;
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+/* State when user scrolls down */
+nav.scrolled {
+    /* Use a solid, intended color when scrolled */
+    background: rgba(191, 191, 191, 0.65) !important;
+    backdrop-filter: blur(8px) !important;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1) !important;
+    padding: 1rem 0;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* Ensure Links revert to dark in the scrolled state (Logo rule removed) */
+nav.scrolled .nav-links a {
+    color: var(--dark);
+}
+
+/* Change hamburger icon color when scrolled */
+nav.scrolled .hamburger i {
+    color: var(--dark);
+}
+
+nav.scrolled .mobile-logo {
+    color: var(--dark);
+}
+
+/* ============================================
+   MOBILE RESPONSIVE STYLES
+   ============================================ */
+
+@media screen and (max-width: 768px) {
+
+    /* Show Hamburger Button on Mobile */
+    .hamburger {
+        display: block;
+        position: absolute;
+        left: 3%;
+    }
+
+    /* Show Mobile Logo */
+    .mobile-logo {
+        display: block;
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        font-family: 'Bebas Neue';
+        font-size: 50px;
+        font-weight: 600;
+        letter-spacing: 4px;
+        text-align: center;
+    }
+
+    /* Navigation Container Adjustments */
+    .nav-container {
+        justify-content: center;
+        position: relative;
+        padding-top: 20px;
+        padding-bottom: 20px;
+    }
+
+    /* Navigation Links - Mobile Menu */
+    .nav-links {
+        position: fixed;
+        top: 0;
+        left: -100%;
+        height: 100vh;
+        width: 70%;
+        max-width: 300px;
+        flex-direction: column;
+        background-color: rgba(255, 255, 255, 0.600);
+        backdrop-filter: blur(5px);
+        -webkit-backdrop-filter: blur(5px);
+        padding: 4rem 2rem 2rem 2rem;
+        gap: 0;
+        border-top-right-radius: 30px;
+        border-bottom-right-radius: 30px;
+        border-top-left-radius: 0;
+        border-bottom-left-radius: 0;
+        transition: left 0.3s ease;
+        box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Show Menu when Active */
+    .nav-links.active {
+        left: 0;
+    }
+
+    /* Mobile Menu Links */
+    .nav-links li {
+        width: 100%;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+    }
+
+    .nav-links li:last-child {
+        border-bottom: none;
+    }
+
+    .nav-links a {
+        display: block;
+        padding: 1.0rem 0;
+        color: var(--dark);
+        font-size: 1.1rem;
+    }
+
+    .nav-links a::after {
+        display: none;
+    }
+
+    /* Scrolled State - Mobile */
+    nav.scrolled .nav-links a {
+        color: var(--dark);
+    }
+
+    /* Overlay for Mobile Menu */
+    body.menu-open::after {
+        content: '';
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.5);
+        z-index: 999;
+    }
+}
+
+/* Hero Section Container */
+.hero {
+    height: 100vh;
+    position: relative;
+    /* This is the context for absolute positioning */
+    overflow: hidden;
+    background-color: #031a28;
+    /* Fallback color */
+}
+
+/* Background Wrapper */
+.hero-bg-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+/* Individual Background Layers */
+.hero-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    opacity: 0;
+    transition: opacity 0.6s ease-in-out, transform 20s ease-in-out;
+    transform: scale(1);
+}
+
+/* The Active Background */
+.hero-bg.active {
+    opacity: 1;
+    animation: waveFloat 20s ease-in-out infinite;
+}
+
+/* Dark Overlay to make text pop on any image */
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+
+    /* MODIFIED: Starts with a base level of darkness (20%) at the top, 
+       and rapidly increases to a very dark shade (90%) at the bottom.
+    */
+    background: linear-gradient(to bottom,
+            rgba(0, 37, 80, 0.7) 20%,
+            /* Start at the top: low darkness (20% opacity) */
+            rgba(2, 26, 53, 0.7) 50%,
+            /* Midpoint: increased darkness (40% opacity) */
+            rgba(1, 11, 23, 0.8) 75%,
+            /* Start ramping up dramatically */
+            rgba(0, 0, 0, 1.0) 100%
+            /* End at the bottom: very dark (90% opacity) */
+        );
+
+    z-index: 2;
+    pointer-events: none;
+}
+
+@keyframes waveFloat {
+
+    0%,
+    100% {
+        transform: scale(1.1) translateY(0);
+    }
+
+    50% {
+        transform: scale(1.1) translateY(-20px);
+    }
+}
+
+/* Content Styling - Vertically Centered and Left Aligned */
+.hero-content {
+    position: absolute;
+    left: 8%;
+    /* Aligns text block away from the edge */
+    top: 30%;
+    transform: translateY(-50%);
+    /* Centers content vertically */
+    z-index: 3;
+    text-align: left;
+    /* Ensures text inside is left-aligned */
+    color: white;
+    padding: 0;
+    width: 45%;
+    max-width: 650px;
+    animation: fadeInUp 1s ease 0.3s both;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hero-subheading {
+    display: block;
+    font-family: 'Poppins', serif;
+    font-size: clamp(1.5rem, 2vw, 3rem);
+    font-weight: 200;
+    margin-bottom: -5px;
+    line-height: 1;
+    letter-spacing: 5px;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    opacity: 0.8;
+}
+
+.hero-title {
+    font-family: 'Bebas Neue';
+    font-size: clamp(3.5rem, 10vw, 10rem);
+    font-weight: 900;
+    margin-top: 0;
+    margin-bottom: -20px;
+    line-height: 1.1;
+    letter-spacing: 15px;
+    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.hero p {
+    font-family: 'Poppins', serif;
+    font-size: clamp(1.0rem, 1.3vw, 1.5rem);
+    margin-bottom: 0.7rem;
+    /* Space before CTA button */
+    opacity: 0.95;
+    font-weight: 300;
+    letter-spacing: 2px;
+    animation: fadeInUp 1s ease 0.5s both;
+}
+
+/* Button Styling */
+.cta-button {
+    display: inline-block;
+    padding: 0.8rem 3rem;
+    background: rgba(255, 255, 255, 0.3);
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
+    color: #ffffff;
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: 500;
+    font-size: 1.1rem;
+    transition: all 0.4s ease;
+    animation: fadeInUp 1s ease 0.7s both;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+}
+
+.cta-button:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.3);
+    background: #eb5757;
+    color: #ffffff;
+}
+
+
+/* --- Thumbnail Section --- */
+
+/* Thumbnail Wrapper - Bottom Right Aligned */
+.hero-thumbs-wrapper {
+    position: absolute;
+    bottom: 8%;
+    /* Changed from 50px to 8% for consistency with 'left' alignment */
+    right: 22%;
+    /* Aligns thumbnails with the right side */
+    width: auto;
+    max-width: 600px;
+    z-index: 10;
+}
+
+/* Thumbnail Container */
+.hero-thumbs {
+    display: flex;
+    gap: 15px;
+    justify-content: space-between;
+    /* Spreads items evenly */
+    padding-bottom: 10px;
+    /* Space above the bar */
+}
+
+.thumb-item {
+    position: relative;
+    /* Increased the base width to 30% for a much wider look */
+    flex: 0 0 45%;
+    height: 150px;
+    border-radius: 6px;
+    overflow: hidden;
+    cursor: pointer;
+    box-shadow: 0 10px 20px rgba(0, 204, 255, 0.256);
+    transition: all 0.3s ease;
+}
+
+.thumb-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+/* Hover/Active Effect for Thumbs */
+.thumb-item:hover,
+.thumb-item.active {
+    transform: translateY(-20px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+}
+
+.thumb-item:hover img,
+.thumb-item.active img {
+    transform: scale(1.25);
+}
+
+/* --- New Keyframe Animation for the Glowing Flow Effect --- */
+@keyframes thumbBarFlow {
+    0% {
+        /* Start position: The glow is off to the left */
+        background-position: -100% 0;
+    }
+
+    100% {
+        /* End position: The glow has moved all the way across to the right */
+        background-position: 100% 0;
+    }
+}
+
+.thumb-item:hover .thumb-info {
+    opacity: 1;
+}
+
+
+/* --- Responsive Adjustment for Mobile/Tablet --- */
+@media (max-width: 768px) {
+
+    /* Hero container adjustments */
+    .hero {
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+
+    /* Content positioning for mobile */
+    .hero-content {
+        position: relative;
+        top: auto;
+        left: auto;
+        transform: none;
+        width: 85%;
+        max-width: none;
+        text-align: left;
+        margin: 0 auto;
+        padding: 0 5%;
+        margin-top: 20vh;
+    }
+
+    /* Adjust typography sizes for mobile */
+    .hero-subheading {
+        font-size: clamp(0.9rem, 3vw, 1.2rem);
+        letter-spacing: 3px;
+        margin-bottom: 5px;
+    }
+
+    .hero-title {
+        font-size: clamp(2.5rem, 12vw, 4rem);
+        letter-spacing: 8px;
+        margin-bottom: 10px;
+    }
+
+    .hero p {
+        font-size: clamp(0.9rem, 3vw, 1.1rem);
+        letter-spacing: 1px;
+        margin-bottom: 1.5rem;
+    }
+
+    /* Button adjustments */
+    .cta-button {
+        padding: 0.7rem 2rem;
+        font-size: 1rem;
+    }
+
+    /* Thumbnail wrapper - move to bottom */
+    .hero-thumbs-wrapper {
+        position: absolute;
+        bottom: 5%;
+        right: auto;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 90%;
+        max-width: 500px;
+    }
+
+    /* Thumbnail container adjustments */
+    .hero-thumbs {
+        gap: 8px;
+        padding-bottom: 5px;
+    }
+
+    /* Make thumbnails smaller and show all 4 */
+    .thumb-item {
+        flex: 1;
+        min-width: 0;
+        height: 70px;
+    }
+
+    /* Reduce hover/active effects on mobile */
+    .thumb-item:hover,
+    .thumb-item.active {
+        transform: translateY(-8px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .thumb-item:hover img,
+    .thumb-item.active img {
+        transform: scale(1.1);
+    }
+}
+
+/* Adjustments for very small screens */
+@media (max-width: 480px) {
+    .hero-content {
+        width: 90%;
+        margin-top: 1vh;
+    }
+
+    .hero-title {
+        font-size: clamp(6rem, 10vw, 3rem);
+        letter-spacing: 5px;
+        margin-bottom: -10px;
+    }
+
+    .hero-subheading {
+        font-size: 1.3rem;
+        letter-spacing: 2px;
+        margin-bottom: -5px;
+    }
+
+    .hero p {
+        font-size: 0.85rem;
+    }
+
+    .cta-button {
+        padding: 0.6rem 1.5rem;
+        font-size: 0.9rem;
+    }
+
+    .hero-thumbs-wrapper {
+        width: 95%;
+        bottom: 10%;
+    }
+
+    .thumb-item {
+        height: 60px;
+    }
+
+    .hero-thumbs {
+        gap: 6px;
+    }
+}
+
+/* Tablet landscape adjustments */
+@media (min-width: 769px) and (max-width: 1024px) {
+    .hero-content {
+        width: 60%;
+        left: 5%;
+    }
+
+    .hero-thumbs-wrapper {
+        right: 10%;
+        max-width: 500px;
+    }
+
+    .thumb-item {
+        flex: 0 0 22%;
+        height: 120px;
+    }
+}
+
+/* ============================================
+   SCROLL INDICATOR
+============================================ */
+
+.scroll-indicator {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    animation: bounce 2s infinite;
+    z-index: 3;
+}
+
+@keyframes bounce {
+
+    0%,
+    20%,
+    50%,
+    80%,
+    100% {
+        transform: translateX(-50%) translateY(0);
+    }
+
+    40% {
+        transform: translateX(-50%) translateY(-20px);
+    }
+
+    60% {
+        transform: translateX(-50%) translateY(-10px);
+    }
+}
+
+.scroll-indicator::before {
+    content: '↓';
+    font-size: 2rem;
+    color: white;
+    opacity: 0.7;
+}
+
+/* ============================================
+   RESPONSIVE ADJUSTMENTS
+============================================ */
+
+@media (max-width: 768px) {
+    .hero-thumbnails {
+        grid-template-columns: repeat(2, 1fr);
+        bottom: 110px;
+    }
+
+    .thumb img {
+        height: 100px;
+    }
+}
+
+
+/* Section Styles */
+section {
+    padding: 8rem 0;
+    max-width: 100%;
+    margin: 0 auto;
+}
+
+section>* {
+    padding-left: 8%;
+    padding-right: 8%;
+}
+
+section>.hero-bg,
+section>.hero-content,
+section>.scroll-indicator {
+    padding-left: 0;
+    padding-right: 0;
+}
+
+.section-title {
+    font-family: 'Bebas Neue';
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: var(--dark);
+    position: relative;
+    display: inline-block;
+}
+
+.section-subtitle {
+    font-size: 1.2rem;
+    color: #666;
+    margin-bottom: 4rem;
+    max-width: 600px;
+}
+
+/* About Section */
+/* --- Global Styles (Assume container and variables are defined) --- */
+:root {
+    --cream: #f8f8f8;
+    --primary: #0277BD;
+    --red: #eb5757;
+    --dark-text: #2c3e50;
+}
+
+.about {
+    padding: 80px 0;
+    background-color: #020504;
+}
+
+.container {
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* --- About Section Grid Layout --- */
+.about .container {
+    display: grid;
+    /* Grid for the entire section: 1 part for text, 2.5 parts for the slider */
+    grid-template-columns: 2.5fr 2.5fr;
+    gap: 40px;
+    align-items: center;
+    /* Vertically centers text and slider */
+}
+
+/* --- LEFT SIDE: Fixed Text Content (Sidebar) --- */
+.about-text-content {
+    padding-top: 20px;
+}
+
+.about-us-tag {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--red, #eb5757);
+    margin-bottom: 5px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.section-title {
+    font-family: 'Bebas Neue';
+    font-size: clamp(2.5rem, 4vw, 3.5rem);
+    font-weight: 400;
+    line-height: 1.1;
+    color: white;
+    margin: 0 0 10px 0;
+    margin-bottom: 5px;
+    letter-spacing: 3px;
+}
+
+.section-subtitle {
+    font-size: 1.1rem;
+    color: #888;
+    margin-bottom: 30px;
+}
+
+.about-description-title {
+    font-family: 'Poppins', serif;
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+    color: #9c9c9c;
+    font-weight: 600;
+}
+
+.about-description p {
+    font-size: 1rem;
+    line-height: 1.7;
+    margin-bottom: 20px;
+    color: #9c9c9c;
+}
+
+.learn-more-link {
+    display: inline-block;
+    color: var(--red, #eb5757);
+    font-weight: 600;
+    margin-top: 15px;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.learn-more-link:hover {
+    color: var(--primary, #0277BD);
+}
+
+/* --- RIGHT SIDE: Image Slider Styles --- */
+
+.about-slider-container {
+    position: relative;
+    /* Defines the frame for the slider */
+    width: 100%;
+    height: 500px;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+}
+
+.slider-images-wrapper {
+    /* Container for all slides, position: relative is key */
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.slider-item {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    /* Hide by default */
+    transition: opacity 0.5s ease-in-out;
+    pointer-events: none;
+}
+
+.slider-item.active {
+    opacity: 1;
+    /* Show active slide */
+    pointer-events: all;
+}
+
+.slider-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* --- Minimalist Circle Arrow Navigation --- */
+.slider-nav {
+    position: absolute;
+    bottom: 20px;
+    /* Position below the image */
+    right: 30px;
+    display: flex;
+    gap: 10px;
+    z-index: 10;
+}
+
+.slider-nav button {
+    background: white;
+    color: var(--dark-text, #2c3e50);
+    border: none;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 1.2rem;
+    transition: background 0.3s, transform 0.3s;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.slider-nav button:hover {
+    background: var(--primary, #0277BD);
+    color: white;
+    transform: scale(1.05);
+}
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 992px) {
+    .about .container {
+        /* Stack text and slider vertically on tablet/mobile */
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .about-text-content {
+        padding: 0 0 40px 0;
+    }
+
+    .about-slider-container {
+        /* Full width and slightly shorter on smaller screens */
+        height: 400px;
+        margin: 0 auto;
+    }
+}
+
+/* Destinations Section Styling */
+.destinations {
+    padding: 6rem 0;
+    /* Assuming you have standard section padding */
+
+    /* ADDED: Center alignment for text elements inside the section */
+    text-align: center;
+    background-size: cover;
+    background-position: center;
+}
+
+/* Ensure the title and subtitle inherit or enforce center alignment */
+.destination-title {
+    font-family: 'Bebas Neue';
+    font-size: clamp(2.5rem, 4vw, 3.5rem);
+    font-weight: 700;
+    line-height: 1.1;
+    color: white;
+    margin: 0 0 10px 0;
+    margin-bottom: 5px;
+}
+
+.destination-subtitle {
+    font-size: 1.1rem;
+    color: #888;
+    margin-bottom: 30px;
+}
+
+/* Destinations Grid */
+.destinations-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 2.0rem;
+    margin-top: 3rem;
+}
+
+.destination-card {
+    background-color: rgba(255, 255, 255, 0.50);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    animation: fadeInUp 0.8s ease both;
+    -webkit-backdrop-filter: blur(3px);
+    backdrop-filter: blur(3px);
+}
+
+.destination-card:nth-child(1) {
+    animation-delay: 0.1s;
+}
+
+.destination-card:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.destination-card:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+.destination-card:nth-child(4) {
+    animation-delay: 0.4s;
+}
+
+.destination-card:nth-child(5) {
+    animation-delay: 0.5s;
+}
+
+.destination-card:nth-child(6) {
+    animation-delay: 0.6s;
+}
+
+.destination-card:hover {
+    transform: translateY(-15px);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+}
+
+.destination-image {
+    height: 280px;
+    background: linear-gradient(135deg, var(--ocean), var(--forest));
+    position: relative;
+    overflow: hidden;
+    object-fit: cover;
+}
+
+/* Style for the actual image element */
+.destination-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.6s ease;
+}
+
+/* Hover effect: Subtle zoom on the image */
+.destination-card:hover .destination-img {
+    transform: scale(1.05);
+}
+
+.destination-image::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.4) 100%);
+    z-index: 1;
+}
+
+.destination-card:hover .destination-icon {
+    transform: translate(-50%, -50%) scale(1.2) rotate(10deg);
+}
+
+.destination-info {
+    padding: 2rem;
+}
+
+.destination-info h3 {
+    font-family: 'Bebas Neue';
+    font-weight: 300;
+    font-size: 1.8rem;
+    margin-bottom: 0.8rem;
+    color: var(--dark);
+}
+
+.destination-info p {
+    color: #0f0f0f;
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+}
+
+.destination-tag {
+    display: inline-block;
+    padding: 0.4rem 1rem;
+    background: var(--cream);
+    color: var(--primary);
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-right: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+/* --- Map Section --- */
+.map-section {
+    background-color: #011225;
+    /* Extremely dark background */
+    color: white;
+    padding: 0;
+    /* Remove default section padding */
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* Optional: Add a subtle texture if you have the image for the background */
+    /* background-image: url('path/to/your/background-texture.jpg'); */
+    /* background-size: cover; */
+    /* background-position: center; */
+}
+
+.map-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    max-width: 1400px;
+    width: 90%;
+    margin: 0 auto;
+    padding: 5rem 0;
+    position: relative;
+}
+
+/* --- Map Layout Containers --- */
+.map-left,
+.map-right {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 2rem;
+    position: relative;
+    /* For absolute positioning of map-title-top */
+}
+
+.map-center {
+    flex: 0 0 auto;
+    /* Do not grow or shrink */
+    width: 700px;
+    /* Adjust as needed for the map image size */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    padding: 0 2rem;
+    margin-top: -10px;
+}
+
+/* --- Shared/Top Titles --- */
+.map-title-top {
+    position: absolute;
+    top: -180px;
+    /* Adjust to position above the content */
+    left: 30px;
+    right: 0;
+    text-align: center;
+    font-size: 8rem;
+    font-family: 'Bebas Neue';
+    letter-spacing: 15px;
+    opacity: 0.3;
+}
+
+.map-subtitle {
+    font-family: 'Bebas Neue';
+    font-weight: 300;
+    font-size: 2rem;
+    letter-spacing: 8px;
+    margin-top: -60px;
+}
+
+/* Adjusting Top Titles on Right Side */
+.map-right .map-title-top {
+    left: auto;
+    right: 0;
+}
+
+
+/* --- Map Center: Image and Pin --- */
+.iran-map-image {
+    width: 100%;
+    height: auto;
+    /* Makes the image white if it's black on transparent/white */
+}
+
+.map-pin {
+    position: absolute;
+    top: 30%;
+    /* Adjust this based on the specific location on your map image */
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 2rem;
+    color: white;
+}
+
+/* --- Map Left Content (Location Input) --- */
+.location-info {
+    display: flex;
+    align-items: center;
+    margin-top: 5rem;
+    /* Space from the top edge/title */
+    margin-bottom: 1rem;
+}
+
+.flag-icon {
+    width: 50px;
+    height: auto;
+    margin-right: 10px;
+    /* Optional subtle border */
+}
+
+.location-text {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #eb5757;
+}
+
+.pin-icon {
+    margin-right: 5px;
+    color: var(--secondary);
+    /* Use your accent color for the pin if available */
+}
+
+.location-prompt {
+    font-size: 0.8rem;
+    opacity: 0.6;
+    margin-bottom: 0.5rem;
+}
+
+.location-input-container {
+    display: flex;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.05);
+    border-bottom: 2px solid white;
+    padding: 0.5rem 0;
+    max-width: 300px;
+}
+
+/* Style for the new submit button */
+.delta-button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0 10px;
+    outline: none;
+    flex-shrink: 0;
+    /* Prevents it from shrinking */
+}
+
+/* Keep the icon styling */
+.delta-icon {
+    font-size: 1rem;
+    color: white;
+    /* Make sure the color is white */
+    opacity: 0.8;
+    display: block;
+    /* Ensures the icon is centered */
+    transition: opacity 0.3s;
+}
+
+.delta-button:hover .delta-icon {
+    opacity: 1;
+}
+
+.location-input {
+    flex-grow: 1;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1rem;
+    padding: 0 10px;
+    outline: none;
+    font-family: 'Poppins';
+}
+
+/* --- Map Right Content (Vertical Text and Info Blocks) --- */
+.map-right {
+    align-items: flex-end;
+    /* Align content to the right */
+}
+
+.map-info-block {
+    display: flex;
+    align-items: center;
+    margin-top: 5rem;
+    max-width: 300px;
+    text-align: right;
+    /* Align text within the container to the right */
+}
+
+.info-icon {
+    font-size: 3rem;
+    margin-left: 20px;
+    flex-shrink: 0;
+    width: 40px;
+    /* Standardize icon width */
+}
+
+.info-icon img {
+    filter: brightness(0) invert(1);
+    /* Makes the icons white */
+    width: 100%;
+    height: auto;
+}
+
+.info-text {
+    flex-grow: 1;
+}
+
+.credit-line {
+    font-size: 0.8rem;
+    margin-bottom: 0.3rem;
+    font-weight: 600;
+    color: #eb5757;
+}
+
+.credit-source {
+    font-weight: bold;
+    font-size: 2.0rem;
+    letter-spacing: 0.2rem;
+    line-height: 40px;
+}
+
+
+/* --- Responsive Adjustments (For smaller screens) --- */
+@media (max-width: 992px) {
+    .map-content {
+        flex-direction: column;
+        padding: 2rem 0;
+        text-align: center;
+    }
+
+    .map-left,
+    .map-right,
+    .map-center {
+        width: 100%;
+        padding: 1rem;
+    }
+
+    .map-title-top {
+        position: static;
+        margin-bottom: 1rem;
+    }
+
+    .map-left {
+        align-items: center;
+    }
+
+    .location-info {
+        margin-top: 1rem;
+        justify-content: center;
+    }
+
+    .location-input-container {
+        max-width: 100%;
+        margin-bottom: 2rem;
+    }
+
+    .vertical-text {
+        position: static;
+        writing-mode: horizontal-tb;
+        text-orientation: mixed;
+        font-size: 1.5rem;
+        letter-spacing: 0.2rem;
+        margin: 2rem 0;
+    }
+
+    .map-right {
+        align-items: center;
+    }
+
+    .map-info-block {
+        text-align: left;
+        margin-top: 1.5rem;
+        max-width: 400px;
+        flex-direction: row-reverse;
+        /* Swap icon and text for better flow on center alignment */
+    }
+
+    .info-icon {
+        margin-right: 20px;
+        margin-left: 0;
+    }
+}
+
+/* Festival Section */
+.festival-section {
+    height: 150vh;
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    margin-top: -10px;
+}
+
+/* ==================================== */
+/* --- Gallery Grid Layout Styling --- */
+/* ==================================== */
+
+.image-gallery-section {
+    background-color: #02080c;
+    color: white;
+    padding: 6rem 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Title Styling */
+.section-title {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+.section-subtitle-gallery {
+    font-size: 1.2rem;
+    color: #666;
+    margin-bottom: 4rem;
+    max-width: 100%;
+    text-align: center;
+}
+
+/* --- Grid Container: 4-Column Layout --- */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(200px, 1fr));
+    gap: 1.2rem;
+    width: 90vw;
+    max-width: 1400px;
+    margin-bottom: 2rem;
+}
+
+/* --- Image Item Styling --- */
+.gallery-item {
+    position: relative;
+    padding-bottom: 75%;
+    overflow: hidden;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+    display: block;
+    opacity: 1;
+    transition: opacity 0.5s ease;
+}
+
+.gallery-item.hidden {
+    display: none;
+    opacity: 0;
+}
+
+.gallery-item img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    filter: brightness(0.9);
+    transition: transform 0.3s ease-in-out;
+}
+
+.gallery-item img:hover {
+    transform: scale(1.05);
+    filter: brightness(1);
+}
+
+/* --- Load More Button Styling --- */
+#load-more-btn {
+    color: #eb5757;
+    border: none;
+    padding: 1rem;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1.0rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    transition: background 0.3s, transform 0.1s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#load-more-btn i {
+    font-size: 2.1rem;
+    margin: 0;
+}
+
+#load-more-btn:hover {
+    transform: translateY(-5px);
+}
+
+/* ==================================== */
+/* --- Responsive Adjustments --- */
+/* ==================================== */
+
+/* 3 Columns for Tablets/Small Desktops */
+@media (max-width: 1024px) {
+    .gallery-grid {
+        grid-template-columns: repeat(3, minmax(180px, 1fr));
+    }
+}
+
+/* 2 Columns for Mobile - CENTERED */
+@media (max-width: 600px) {
+    .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+        width: 90%;
+        max-width: 500px;
+        margin-left: auto;
+        margin-right: auto;
+        justify-items: center;
+    }
+
+    .gallery-item {
+        width: 100%;
+        max-width: 250px;
+    }
+
+    .section-title {
+        font-size: 2rem;
+        padding: 0 1rem;
+    }
+
+    .section-subtitle-gallery {
+        font-size: 1rem;
+        padding: 0 1rem;
+        margin-bottom: 3rem;
+    }
+}
+
+/* Extra small devices */
+@media (max-width: 400px) {
+    .gallery-grid {
+        width: 95%;
+        gap: 0.8rem;
+    }
+
+    .gallery-item {
+        max-width: 200px;
+    }
+}
+
+/* CTA Section */
+/* --- CTA Section --- */
+.cta-section {
+    background-color: #02080c;
+    color: white;
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+}
+
+/* New: Wrapper for the Two-Column Layout */
+.cta-content-wrapper {
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    margin: 0;
+    min-height: 500px;
+    width: 100%;
+    margin-bottom: 100px;
+}
+
+/* New: Styles for the Left (Info) Column - ADDING BACKGROUND IMAGE & OVERLAY */
+.cta-info-side {
+    flex: 1;
+    padding: 6rem 5%;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    z-index: 1;
+    background-size: cover;
+    background-position: center;
+    border-bottom-left-radius: 15px;
+    border-top-left-radius: 15px;
+}
+
+/* New: Creating the Background Overlay using a Pseudo-element */
+.cta-info-side::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.7);
+    z-index: 0;
+}
+
+/* Ensure the content (h2, p, buttons) stays above the overlay */
+.cta-info-side h2 {
+    position: relative;
+    font-family: 'Bebas Neue';
+    font-size: clamp(2.5rem, 4vw, 3.5rem);
+    font-weight: 400;
+    line-height: 1.1;
+    color: white;
+    letter-spacing: 1px;
+}
+
+.cta-info-side p,
+.cta-info-side .cta-buttons {
+    position: relative;
+    z-index: 1;
+    margin-bottom: 20px;
+}
+
+/* New: Styles for the Right (Map) Column */
+.cta-map-side {
+    flex: 1;
+    min-height: 400px;
+    order: 2;
+}
+
+/* MAP SPECIFIC STYLING */
+.cta-map-side iframe {
+    display: block;
+    border-bottom-right-radius: 15px;
+    border-top-right-radius: 15px;
+}
+
+/* Button Container */
+.cta-buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.btn-primary,
+.btn-secondary {
+    padding: 0.5rem 3rem;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 400;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+    display: inline-block;
+}
+
+.btn-primary {
+    background: rgba(255, 255, 255, 0.3);
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
+    color: var(--primary);
+    margin-right: 0;
+    color: white;
+}
+
+.btn-primary:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+}
+
+.btn-secondary {
+    background: transparent;
+    color: white;
+    border: 2px solid white;
+}
+
+.btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.3);
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
+    transform: translateY(-5px);
+}
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 992px) {
+    .cta-content-wrapper {
+        flex-direction: column;
+        margin-bottom: 50px;
+    }
+
+    .cta-info-side {
+        padding: 4rem 5%;
+        text-align: center;
+        border-radius: 0;
+    }
+
+    .cta-map-side {
+        min-height: 350px;
+        border-radius: 0;
+    }
+
+    .cta-map-side iframe {
+        border-radius: 0;
+    }
+
+    .cta-buttons {
+        justify-content: center;
+        gap: 15px;
+    }
+}
+
+/* Mobile specific adjustments */
+@media (max-width: 768px) {
+    .cta-content-wrapper {
+        margin-bottom: 0;
+    }
+
+    .cta-info-side {
+        padding: 3rem 5%;
+        min-height: auto;
+    }
+
+    .cta-info-side h2 {
+        font-size: clamp(2rem, 6vw, 2.5rem);
+        margin-bottom: 1rem;
+    }
+
+    .cta-info-side p {
+        font-size: 1rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .cta-map-side {
+        min-height: 300px;
+    }
+
+    .cta-buttons {
+        flex-direction: column;
+        gap: 12px;
+        align-items: center;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+        width: 100%;
+        max-width: 280px;
+        text-align: center;
+        padding: 0.7rem 2rem;
+        font-size: 1rem;
+    }
+}
+
+/* Extra small screens */
+@media (max-width: 480px) {
+    .cta-info-side {
+        padding: 2.5rem 5%;
+    }
+
+    .cta-info-side h2 {
+        font-size: 1.8rem;
+    }
+
+    .cta-info-side p {
+        font-size: 0.95rem;
+    }
+
+    .cta-map-side {
+        min-height: 250px;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+        max-width: 250px;
+        padding: 0.6rem 1.5rem;
+        font-size: 0.95rem;
+    }
+}
+
+/* Footer */
+/* Update your footer styles */
+footer {
+    position: absolute;
+    background-color: #02080c;
+    padding: 4rem 0 0 0;
+    /* Changed from '4rem 0 2rem' */
+    margin: 0;
+    width: 100%;
+}
+
+.footer-content {
+    max-width: 100%;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 3rem;
+    margin-bottom: 3rem;
+    padding: 0 5%;
+}
+
+.footer-section h3 {
+    font-family: 'Bebas Neue';
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+    font-weight: 400;
+    letter-spacing: 1px;
+    color: #eb5757;
+}
+
+.footer-section p,
+.footer-section a {
+    color: rgba(255, 255, 255, 0.7);
+    text-decoration: none;
+    display: block;
+    margin-bottom: 0.8rem;
+    transition: color 0.3s ease;
+}
+
+.footer-section a:hover {
+    color: var(--secondary);
+    padding-left: 5px;
+}
+
+.social-links {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.social-links a {
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    font-size: 1.2rem;
+    transition: all 0.3s ease;
+}
+
+.social-links a:hover {
+    background: var(--secondary);
+    transform: translateY(-5px);
+    padding-left: 0;
+}
+
+.footer-bottom {
+    text-align: center;
+    padding: 1rem 0 0 0;
+    /* Changed from '2rem 5% 2rem 0' */
+    padding-bottom: 1rem;
+    /* Add controlled bottom padding */
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    color: rgba(255, 255, 255, 0.5);
+    margin: 0;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .nav-links {
+        gap: 1.5rem;
+        font-size: 0.9rem;
+    }
+
+    .about-content {
+        grid-template-columns: 1fr;
+    }
+
+    .destinations-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .cta-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    section {
+        padding: 5rem 0;
+    }
+}
+
+/* Scroll Animation Trigger */
+.scroll-reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.8s ease;
+}
+
+.scroll-reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
